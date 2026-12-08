@@ -75,7 +75,7 @@ public class SportAlvaroRufas extends JFrame{
 		
 		//Añadir elementos
 		setJMenuBar(barra);
-		add(tabbedPane, BorderLayout.CENTER);
+		add(tabbedPane);
 	}
 	
 	
