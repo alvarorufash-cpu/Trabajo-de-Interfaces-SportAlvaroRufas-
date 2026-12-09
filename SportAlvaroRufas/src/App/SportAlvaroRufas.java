@@ -9,6 +9,8 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 
 public class SportAlvaroRufas extends JFrame{
 	
@@ -25,7 +27,6 @@ public class SportAlvaroRufas extends JFrame{
 	Ventana2 panelVentana2;
 	Ventana3 panelVentana3;
 	Ventana4 panelVentana4;
-	
 	
 	
 	public SportAlvaroRufas() {
@@ -76,6 +77,20 @@ public class SportAlvaroRufas extends JFrame{
 		//Añadir elementos
 		setJMenuBar(barra);
 		add(tabbedPane);
+		
+		
+		//Se detecta cuando se cambia de pestaña en tabbed
+		tabbedPane.addChangeListener(new ChangeListener() {		
+			
+			@Override
+			public void stateChanged(ChangeEvent e) {
+				if(tabbedPane.getSelectedIndex() == 1) {	//Si la pestaña que seleccionamos esta en la posicion 1 (Osea se la ventana 2)
+					panelVentana2.cargarSocios(panelVentana1.ObtenerSocios());	//Los socios de la ventana 1 seran cargados en la ventana 2
+				}
+				
+			}
+		});
+		
 	}
 	
 	

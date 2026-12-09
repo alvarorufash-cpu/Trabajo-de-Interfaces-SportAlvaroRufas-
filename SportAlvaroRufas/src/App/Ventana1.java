@@ -1,10 +1,13 @@
 package App;
 
+import java.awt.Component;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -43,10 +46,12 @@ public class Ventana1 extends JPanel {
         
     GridBagConstraints c;
     
+    ArrayList<String> socios;
+    
     public Ventana1() {
         setLayout(new GridBagLayout());
         c = new GridBagConstraints();
-        c.insets = new Insets(5, 5, 5, 5);
+        c.insets = new Insets(10, 5, 5, 5);
         c.anchor = GridBagConstraints.WEST;
 
         // CAMPO NOMBRE
@@ -162,6 +167,7 @@ public class Ventana1 extends JPanel {
 
         // TABLA
         String[] columnas = {"Nombre", "Apellidos", "Teléfono", "Edad", "Cuota"};
+        
         modelo = new DefaultTableModel(columnas, 0) {
         	@Override
             public boolean isCellEditable(int fila, int columna) {
@@ -408,4 +414,17 @@ public class Ventana1 extends JPanel {
                 "Revisa los datos",
                 JOptionPane.WARNING_MESSAGE);
     }     
+    
+    //Obtengo los socios de la tabla para despues pasarlo a la ventana 2  
+    public ArrayList<String> ObtenerSocios(){
+    	socios = new ArrayList<>();
+    	for (int i = 0; i < tabla.getRowCount(); i++) {
+    		String nombre = modelo.getValueAt(i, 0).toString();
+            String apellidos = modelo.getValueAt(i, 1).toString();
+            socios.add(nombre + " " + apellidos);
+		}
+    	
+    	return socios;
+    }
+    
 }
