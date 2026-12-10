@@ -297,8 +297,8 @@ public class Ventana1 extends JPanel {
     //ALTA
     private void altaSocio() {
 
-        if (!validarFormulario(-1)) {
-            return;
+        if (!validarFormulario(-1)) {	//-1 xq es la posicion de la fila
+            return;	//Vuelve al metodo anterior
         }
 
         String nombre = txtNombre.getText().trim();
@@ -423,7 +423,6 @@ public class Ventana1 extends JPanel {
             String apellidos = modelo.getValueAt(i, 1).toString();
             socios.add(nombre + " " + apellidos);
 		}
-    	
     	return socios;
     }
     

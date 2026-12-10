@@ -3,16 +3,22 @@ package App;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.awt.List;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
 
 public class Ventana2 extends JPanel {
@@ -149,6 +155,25 @@ public class Ventana2 extends JPanel {
         c.insets = new Insets(5, 50, 20, 50);
         add(new JScrollPane(tablaReservas), c);
         
+        
+        //BOTON DE RESERVAR
+        btnReservar.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				nuevaReserva();
+			}
+		});
+        
+        //BOTON DE ELIMINAR
+        btnEliminar.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				eliminarReserva();
+				
+			}
+		});
     }
     
     //CARGAMOS LOS SOCIOS DE LA VENTANA 1 EN LA VENTANA 2
@@ -158,4 +183,82 @@ public class Ventana2 extends JPanel {
             comboSocio.addItem(socios.get(i));
         }
     }
+    
+    
+    private void nuevaReserva() {
+    	
+    	if(!validarFormulario()) {
+    		return;
+    	}
+    	
+        String Socio = (String) comboSocio.getSelectedItem();
+        String Actividad = (String) comboActividad.getSelectedItem();
+        String Dia = (String) comboDia.getSelectedItem();
+        int Plazas = Integer.parseInt(txtPlazas.getText().trim());
+
+        modeloReservas.addRow(new Object[]{Socio, Actividad, Dia, Plazas});
+
+        limpiarFormulario();
+    }
+    
+    
+    private void eliminarReserva() {
+
+        int fila = tablaReservas.getSelectedRow();
+        if (fila == -1) {
+            mostrarAviso("Selecciona la reserva que desea eliminar.");
+            return;
+        }
+
+        String Socio = modeloReservas.getValueAt(fila, 0).toString();
+        String Actividad = modeloReservas.getValueAt(fila, 1).toString();
+
+        int respuesta = JOptionPane.showConfirmDialog(
+                this,
+                "¿Quieres eliminar la reserva de " + Socio + " de la actividad " + Actividad + "?",
+                "Confirmar eliminación",
+                JOptionPane.YES_NO_OPTION);
+
+        if (respuesta == JOptionPane.YES_OPTION) {
+            modeloReservas.removeRow(fila);
+            limpiarFormulario();
+        }
+    }
+
+	private void limpiarFormulario() {
+    	tablaReservas.clearSelection();
+
+        comboSocio.setSelectedIndex(0);
+        comboActividad.setSelectedIndex(0);
+        comboDia.setSelectedIndex(0);
+        txtPlazas.setText("");
+    }
+	
+	
+	private void mostrarAviso(String mensaje) {
+		JOptionPane.showMessageDialog(
+                this,
+                mensaje,
+                "Revisa los datos",
+                JOptionPane.WARNING_MESSAGE);
+		
+	}
+	
+	 private boolean validarFormulario() {
+		 
+		 if (comboSocio.getSelectedItem() == null) {
+	            mostrarAviso("Eliga un Socio");
+	            comboSocio.requestFocusInWindow();
+	            return false;
+	        }
+
+		 
+		 if (txtPlazas.getText().isEmpty()) {
+	            mostrarAviso("Escribe el numero de plazas para la reserva");
+	            txtPlazas.requestFocusInWindow();
+	            return false;
+	        }
+	        
+	        return true;
+	    }
 }
