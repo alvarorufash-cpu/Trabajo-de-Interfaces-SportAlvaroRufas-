@@ -22,7 +22,9 @@ import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
 
 public class Ventana2 extends JPanel {
-
+	
+	Ventana3 ventana3;
+	
     JLabel lblSocio;
     JLabel lblActividad;
     JLabel lblDia;
@@ -176,6 +178,10 @@ public class Ventana2 extends JPanel {
 		});
     }
     
+    public void setVentana3(Ventana3 ventana3) {
+        this.ventana3 = ventana3;
+    }
+    
     //CARGAMOS LOS SOCIOS DE LA VENTANA 1 EN LA VENTANA 2
     public void cargarSocios(ArrayList<String> socios) {
         comboSocio.removeAllItems();
@@ -197,7 +203,7 @@ public class Ventana2 extends JPanel {
         int Plazas = Integer.parseInt(txtPlazas.getText().trim());
 
         modeloReservas.addRow(new Object[]{Socio, Actividad, Dia, Plazas});
-
+        
         limpiarFormulario();
     }
     

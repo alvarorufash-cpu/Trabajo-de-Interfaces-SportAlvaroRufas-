@@ -44,7 +44,6 @@ public class SportAlvaroRufas extends JFrame{
 		panelVentana3 = new Ventana3();
 		panelVentana4 = new Ventana4();
 		
-		
 		//MENU
 		barra = new JMenuBar();
 		menu = new JMenu("Ventanas");
